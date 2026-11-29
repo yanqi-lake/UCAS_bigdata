@@ -1,0 +1,8 @@
+installed missing compatibility file: src/io.py
+installed missing compatibility file: src/dates.py
+installed missing compatibility file: configs/feature_map.yaml
+kept existing: src/io.py
+kept existing: src/dates.py
+kept existing: configs/feature_map.yaml
+...........                                                              [100%]
+11 passed in 1.21s

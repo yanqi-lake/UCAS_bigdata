@@ -1,0 +1,6 @@
+{
+  "method": "pca",
+  "input_features": 76,
+  "output_features": 29,
+  "explained_variance_ratio": 0.9091725945472717
+}
