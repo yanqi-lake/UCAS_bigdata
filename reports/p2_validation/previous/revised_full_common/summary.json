@@ -1,0 +1,52 @@
+{
+  "name": "revised_full_common",
+  "kwargs": {
+    "scope": "common",
+    "use_source": true,
+    "include_domain": true
+  },
+  "shapes": {
+    "train": [
+      757999,
+      69
+    ],
+    "val": [
+      2000,
+      69
+    ],
+    "test": [
+      5000,
+      69
+    ]
+  },
+  "reduction": {
+    "method": "pca",
+    "input_features": 69,
+    "output_features": 28,
+    "explained_variance_ratio": 0.904194712638855
+  },
+  "dedup": [
+    {
+      "domain": "target",
+      "input_rows": 8000,
+      "removed": 0,
+      "conflicts": 0,
+      "truncated_buckets": 208,
+      "candidate_checks": 92042
+    },
+    {
+      "domain": "source",
+      "input_rows": 750000,
+      "removed": 1,
+      "conflicts": 0,
+      "truncated_buckets": 57197,
+      "candidate_checks": 46962261
+    }
+  ],
+  "finite": true,
+  "same_columns": true,
+  "test_id_order": true,
+  "labels_excluded": true,
+  "prior_nonzero": 0,
+  "seconds": 93.057136969
+}

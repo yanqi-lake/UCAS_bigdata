@@ -1,0 +1,56 @@
+{
+  "name": "revised_target_noearly",
+  "kwargs": {
+    "exclude_early": true
+  },
+  "shapes": {
+    "train": [
+      8000,
+      76
+    ],
+    "val": [
+      2000,
+      76
+    ],
+    "test": [
+      5000,
+      76
+    ]
+  },
+  "reduction": {
+    "method": "pca",
+    "input_features": 76,
+    "output_features": 29,
+    "explained_variance_ratio": 0.9091725945472717
+  },
+  "dedup": [
+    {
+      "domain": "target",
+      "input_rows": 8000,
+      "removed": 0,
+      "conflicts": 0,
+      "truncated_buckets": 226,
+      "candidate_checks": 98211
+    }
+  ],
+  "finite": true,
+  "same_columns": true,
+  "test_id_order": true,
+  "labels_excluded": true,
+  "prior_nonzero": 0,
+  "seconds": 3.094560897000008,
+  "smoke_lr": {
+    "group": "revised_target_noearly",
+    "model": "LR",
+    "fold": "0",
+    "reduced": false,
+    "auc": 0.7158560840201464,
+    "ks": 0.3523351648351648,
+    "recall_at_fraction": 0.22916666666666666,
+    "recall_fraction": 0.1,
+    "n_train": 8000,
+    "n_val": 2000,
+    "n_features": 76,
+    "elapsed_seconds": 0.07157836699997233
+  }
+}

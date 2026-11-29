@@ -1,0 +1,67 @@
+{
+  "name": "sample_common",
+  "kwargs": {
+    "scope": "common",
+    "use_source": true,
+    "source_limit": 10000,
+    "include_domain": true
+  },
+  "shapes": {
+    "train": [
+      18000,
+      69
+    ],
+    "val": [
+      2000,
+      69
+    ],
+    "test": [
+      5000,
+      69
+    ]
+  },
+  "reduction": {
+    "method": "pca",
+    "input_features": 69,
+    "output_features": 28,
+    "explained_variance_ratio": 0.9035966396331787
+  },
+  "dedup": [
+    {
+      "domain": "target",
+      "input_rows": 8000,
+      "removed": 0,
+      "conflicts": 0,
+      "truncated_buckets": 208,
+      "candidate_checks": 92042
+    },
+    {
+      "domain": "source",
+      "input_rows": 10000,
+      "removed": 0,
+      "conflicts": 0,
+      "truncated_buckets": 366,
+      "candidate_checks": 175636
+    }
+  ],
+  "finite": true,
+  "same_columns": true,
+  "test_id_order": true,
+  "labels_excluded": true,
+  "prior_nonzero": 0,
+  "seconds": 1.8875826449999806,
+  "smoke_lr": {
+    "group": "sample_common",
+    "model": "LR",
+    "fold": "0",
+    "reduced": false,
+    "auc": 0.8741593692765568,
+    "ks": 0.6422847985347985,
+    "recall_at_fraction": 0.3244047619047619,
+    "recall_fraction": 0.1,
+    "n_train": 18000,
+    "n_val": 2000,
+    "n_features": 69,
+    "elapsed_seconds": 0.19525335399998767
+  }
+}
