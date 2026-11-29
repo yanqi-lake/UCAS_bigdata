@@ -1,0 +1,30 @@
+{
+  "input_files": {
+    "oof": {
+      "path": "C:\\Users\\12208\\Desktop\\LoanDefaultPrediction\\results\\pca_cv_oof_20261126T184807Z.csv",
+      "sha256": "b74bf3746e4d9f3f537a2af532d7d8a7a6e93b5d0f5b92bccdd53e6ae4410165"
+    },
+    "holdout": {
+      "path": "C:\\Users\\12208\\Desktop\\LoanDefaultPrediction\\results\\final_holdout_predictions_20261126T185621Z.csv",
+      "sha256": "8bdb47abfab354051dc0a1436fbf97ba127c3b6adfcc547a9aa26d83bc7c786e"
+    },
+    "metrics": {
+      "path": "C:\\Users\\12208\\Desktop\\LoanDefaultPrediction\\results\\final_holdout_metrics_20261126T185621Z.json",
+      "sha256": "7cd4d3cdb38eee829131d53d12d510266d0c5ee98564619df8ad2b0923da15d9"
+    },
+    "split": {
+      "path": "C:\\Users\\12208\\Desktop\\LoanDefaultPrediction\\data\\splits\\split_indices.json",
+      "sha256": "9ab11cf7d171ccf28ae5a20438ec6c2e690874db745891816c2b0a57eeefe1bb"
+    }
+  },
+  "selection": "no_pca random_forest for development OOF; frozen final_holdout predictions for holdout",
+  "ks_definition": "max(TPR-FPR) from probabilities via sklearn roc_curve(drop_intermediate=False)",
+  "risk_deciles": "Separate equal-frequency qcut per dataset; decile 1 is highest predicted risk; 10 groups because all probabilities are unique in these files.",
+  "threshold_policy": "The score at maximum KS is diagnostic only. The previously frozen classification threshold remains 0.19; no model or threshold is refitted or selected.",
+  "interpretation_limit": "Development OOF is pooled from five models fitted on different folds. Final holdout has already been inspected once; these post-hoc descriptive figures must not be used for further model selection.",
+  "versions": {
+    "pandas": "3.1.1",
+    "numpy": "2.2.3",
+    "sklearn": "1.9.1"
+  }
+}
