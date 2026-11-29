@@ -1,0 +1,14 @@
+﻿scheme,window_a,window_b,spearman_rank_correlation,top_10_overlap_count
+stratified_5fold,fold_1,fold_2,0.9797482211275315,9
+stratified_5fold,fold_1,fold_3,0.9786535303776682,9
+stratified_5fold,fold_1,fold_4,0.9874110563765736,9
+stratified_5fold,fold_1,fold_5,0.9813902572523261,9
+stratified_5fold,fold_2,fold_3,0.9808429118773946,10
+stratified_5fold,fold_2,fold_4,0.9770114942528736,10
+stratified_5fold,fold_2,fold_5,0.9813902572523261,9
+stratified_5fold,fold_3,fold_4,0.9901477832512315,10
+stratified_5fold,fold_3,fold_5,0.9890530925013684,9
+stratified_5fold,fold_4,fold_5,0.9896004378762999,9
+expanding_time,2015,2016,0.9567597153804049,9
+expanding_time,2015,2017-2018,0.9584017515051997,8
+expanding_time,2016,2017-2018,0.9797482211275315,8
