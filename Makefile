@@ -3,13 +3,14 @@
 
 PY := .venv/bin/python
 
-.PHONY: setup verify eda e1 test clean help
+.PHONY: setup verify eda e1 e2 test clean help
 
 help:
 	@echo "make setup   创建 .venv 并安装 requirements.txt"
 	@echo "make verify  数据自检（MD5/行列数/提交样例对齐）"
 	@echo "make eda     P1 数据治理与 EDA（表格 + 图）"
 	@echo "make e1      P3 目标域四模型基线（E1）"
+	@echo "make e2      P4 目标域+源域直接融合（E2）"
 	@echo "make test    跑单测"
 	@echo "make clean   清缓存"
 
@@ -26,6 +27,9 @@ eda:
 
 e1:
 	PYTHONPATH=. $(PY) scripts/15_run_e1.py
+
+e2:
+	PYTHONPATH=. $(PY) scripts/16_run_transfer.py
 
 test:
 	$(PY) -m pytest

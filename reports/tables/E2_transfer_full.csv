@@ -1,0 +1,3 @@
+group,model,display,n_folds,auc_mean,auc_std,ks_mean,recall_at_10pct_mean,brier_mean,auc_time_split,n_features_mean,n_source_mean,prep_seconds_mean,fit_seconds_mean,auc_delta_vs_e1
+E2,lgbm,LightGBM,5,0.8769,0.009,0.6505,0.3583,0.0973,0.8529,69,749999,76.0,29.26,0.0042
+E2,lr,LogisticRegression,5,0.8613,0.0104,0.634,0.3416,0.1025,0.8386,69,749999,76.0,7.28,-0.0129
