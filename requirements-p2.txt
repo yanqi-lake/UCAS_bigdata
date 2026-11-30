@@ -1,0 +1,2 @@
+# P2 可选 Parquet 引擎；原有 requirements.txt 不变。CSV 模式无需此依赖。
+pyarrow==18.1.0

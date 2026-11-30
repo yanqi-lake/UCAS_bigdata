@@ -1,0 +1,59 @@
+[
+  {
+    "name": "train_public",
+    "raw_shape": [
+      10000,
+      39
+    ],
+    "aligned_shape": [
+      10000,
+      40
+    ],
+    "label_rate": 0.1683,
+    "unique_users": 10000,
+    "unique_loans": 10000,
+    "missing_issue": 0,
+    "missing_credit": 4672,
+    "missing_work": 622,
+    "min_issue": "2007-10-01 00:00:00",
+    "max_issue": "2018-12-01 00:00:00"
+  },
+  {
+    "name": "train_internet",
+    "raw_shape": [
+      750000,
+      42
+    ],
+    "aligned_shape": [
+      750000,
+      43
+    ],
+    "label_rate": 0.199564,
+    "unique_users": 750000,
+    "unique_loans": 750000,
+    "missing_issue": 0,
+    "missing_credit": 0,
+    "missing_work": 43847,
+    "min_issue": "2007-06-01 00:00:00",
+    "max_issue": "2018-12-01 00:00:00"
+  },
+  {
+    "name": "test_public",
+    "raw_shape": [
+      5000,
+      38
+    ],
+    "aligned_shape": [
+      5000,
+      39
+    ],
+    "label_rate": null,
+    "unique_users": 5000,
+    "unique_loans": 5000,
+    "missing_issue": 0,
+    "missing_credit": 2285,
+    "missing_work": 278,
+    "min_issue": "2007-08-01 00:00:00",
+    "max_issue": "2018-12-01 00:00:00"
+  }
+]

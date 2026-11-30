@@ -1,0 +1,56 @@
+{
+  "name": "revised_target_svd",
+  "kwargs": {
+    "reduction": "svd"
+  },
+  "shapes": {
+    "train": [
+      8000,
+      86
+    ],
+    "val": [
+      2000,
+      86
+    ],
+    "test": [
+      5000,
+      86
+    ]
+  },
+  "reduction": {
+    "method": "svd",
+    "input_features": 86,
+    "output_features": 32,
+    "explained_variance_ratio": 0.9075284600257874
+  },
+  "dedup": [
+    {
+      "domain": "target",
+      "input_rows": 8000,
+      "removed": 0,
+      "conflicts": 0,
+      "truncated_buckets": 160,
+      "candidate_checks": 70246
+    }
+  ],
+  "finite": true,
+  "same_columns": true,
+  "test_id_order": true,
+  "labels_excluded": true,
+  "prior_nonzero": 0,
+  "seconds": 3.1207490809999854,
+  "smoke_lr": {
+    "group": "revised_target_svd",
+    "model": "LR",
+    "fold": "0",
+    "reduced": false,
+    "auc": 0.8844669328067767,
+    "ks": 0.6539606227106227,
+    "recall_at_fraction": 0.35714285714285715,
+    "recall_fraction": 0.1,
+    "n_train": 8000,
+    "n_val": 2000,
+    "n_features": 86,
+    "elapsed_seconds": 0.08260912899999084
+  }
+}

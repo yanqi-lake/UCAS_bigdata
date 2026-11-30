@@ -1,0 +1,8 @@
+feature,definition,missing_rate,univariate_auc_raw_direction,used_in_model
+payment_loan_ratio,monthly_payment / total_loan,0.0,0.49030820148177523,True
+early_payment_ratio,early_return_amount / monthly_payment,0.0,0.18147861322843267,True
+early_3mon_share,early_return_amount_3mon / early_return_amount,0.39112499999999994,0.48341483695974974,True
+debt_delinquency,debt_loan_ratio * del_in_18month,0.0,0.5154850493798544,True
+credit_history_months,"issue_date minus earlies_credit_mon, in months",0.470375,0.5006266846934176,True
+has_credit_history,valid credit history indicator,0.0,0.4750453424656922,True
+user_prior_count,strictly earlier records in same domain and training reference,0.0,,True
