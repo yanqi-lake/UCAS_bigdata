@@ -1,0 +1,137 @@
+{
+  "data": "C:\\Users\\12208\\Desktop\\LoanDefaultPrediction\\data\\train_public.csv",
+  "data_sha256": "797ee36cf3e610413c015c763a37582121a2fb5cb2c4d22ff8fa48524693e0e7",
+  "split_file": "C:\\Users\\12208\\Desktop\\LoanDefaultPrediction\\data\\splits\\split_indices.json",
+  "method": "Expanding-window chronological backtest by issue_date, using only saved train_indices. Validation: 2015, 2016, 2017-2018; training: all earlier dates within development set.",
+  "windows": [
+    {
+      "window": "2015",
+      "train_rows": 2684,
+      "valid_rows": 2230,
+      "valid_positive": 382,
+      "train_date_max": "2014-12-01",
+      "valid_date_min": "2015-01-01",
+      "valid_date_max": "2015-12-01"
+    },
+    {
+      "window": "2016",
+      "train_rows": 4914,
+      "valid_rows": 1743,
+      "valid_positive": 350,
+      "train_date_max": "2015-12-01",
+      "valid_date_min": "2016-01-01",
+      "valid_date_max": "2016-12-01"
+    },
+    {
+      "window": "2017-2018",
+      "train_rows": 6657,
+      "valid_rows": 1343,
+      "valid_positive": 208,
+      "train_date_max": "2016-12-01",
+      "valid_date_min": "2017-01-01",
+      "valid_date_max": "2018-12-01"
+    }
+  ],
+  "development_rows": 8000,
+  "reserved_holdout_rows_not_used": 2000,
+  "excluded_features": [
+    "early_return",
+    "early_return_amount",
+    "early_return_amount_3mon"
+  ],
+  "numeric_features": [
+    "total_loan",
+    "year_of_loan",
+    "interest",
+    "monthly_payment",
+    "debt_loan_ratio",
+    "del_in_18month",
+    "scoring_low",
+    "scoring_high",
+    "known_outstanding_loan",
+    "known_dero",
+    "pub_dero_bankrup",
+    "recircle_b",
+    "recircle_u",
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+  ],
+  "categorical_features": [
+    "class",
+    "employer_type",
+    "industry",
+    "work_year",
+    "house_exist",
+    "censor_status",
+    "use",
+    "region",
+    "initial_list_status",
+    "app_type"
+  ],
+  "preprocessing": "Numeric median imputation with missingness indicators, standard scaling; categorical mode imputation and one-hot encoding. Fit only on each earlier-date training window.",
+  "models": {
+    "logistic_regression": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 2026,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "decision_tree": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 8,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 20,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 2026,
+      "splitter": "best"
+    },
+    "random_forest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 12,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 10,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 200,
+      "n_jobs": 4,
+      "oob_score": false,
+      "random_state": 2026,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "metric_policy": "ROC-AUC, KS=max(TPR-FPR), and AP from probabilities; F1/precision/recall at fixed 0.5 for all models. For random forest, also report fixed prior threshold 0.19. No threshold tuning here.",
+  "interpretation_limit": "Retrospective robustness check: model settings and 0.19 threshold were previously selected on the full development set. These time windows are not an independent external test. Different validation periods and training sizes also prevent direct causal attribution of differences from random CV.",
+  "versions": {
+    "python": "3.13.2",
+    "pandas": "3.1.1",
+    "numpy": "2.2.3",
+    "sklearn": "1.9.1"
+  }
+}
