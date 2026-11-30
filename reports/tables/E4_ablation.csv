@@ -1,0 +1,7 @@
+config,note,model,n_folds,auc_mean,auc_std,auc_delta_vs_base,ks_mean,auc_time_split,n_features_mean,prep_seconds_mean
+base,派生+去重，不降维,lgbm,5,0.8727,0.0104,0.0,0.6406,0.8596,86.0,3.0
+no_derived,去掉派生特征,lgbm,5,0.8714,0.0115,-0.0013,0.6392,0.8619,73.0,2.9
+no_dedup,去掉近重复去重,lgbm,5,0.8727,0.0104,0.0,0.6406,0.8596,86.0,2.7
+pca,加 90% 方差 PCA 降维,lgbm,5,0.8611,0.0115,-0.0116,0.6258,0.8447,31.0,3.1
+source_merge,E2 目标域+源域200k（无加权）,lgbm,5,0.8762,0.0093,,0.6528,0.8513,69.0,
+source_weighted,E3 同上 + 相似度加权 clip=5,lgbm,5,0.8751,0.0089,,0.6498,0.8539,,
