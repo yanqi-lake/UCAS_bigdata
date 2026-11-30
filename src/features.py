@@ -121,7 +121,14 @@ class FeaturePipeline:
         if fit:
             finite=s.dropna(); lo,hi=(finite.quantile(.01),finite.quantile(.99)) if c in ('debt_loan_ratio','recircle_b') and len(finite) else (-np.inf,np.inf)
             m=self.mapping.get(c,{}).get('missing')
-            fill=(float(finite.mode().iloc[0]) if len(finite) else 0.) if m=='mode' or c=='work_year' else (0. if m=='constant' else (float(finite.median()) if len(finite) else 0.))
+            if c=='work_year':
+                fill=10.0  # 缺失按 10+ years 处理（R2 报告的修复项；属性即"缺失填 10"）
+            elif m=='mode':
+                fill=float(finite.mode().iloc[0]) if len(finite) else 0.
+            elif m=='constant':
+                fill=0.
+            else:
+                fill=float(finite.median()) if len(finite) else 0.
             self.numeric[key]=(lo,hi,fill)
         lo,hi,fill=self.numeric[key]
         return s.clip(lo,hi).fillna(fill).to_numpy(float)

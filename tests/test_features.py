@@ -57,3 +57,19 @@ def test_build_csv_io(tmp_path):
     for name,n,source,test in [('train_public',100,False,False),('train_internet',120,True,False),('test_public',20,False,True)]:
         raw(n,source,test).to_csv(rawdir/(name+'.csv'),encoding='utf-8-sig',index=False)
     t,s,x=build(rawdir,tmp_path/'processed','csv',mapping());assert (len(t),len(s),len(x))==(100,120,20);assert (tmp_path/'processed/source_train.csv').exists()
+
+def test_work_year_constant_rule():
+    from src.features import FeaturePipeline
+    p=FeaturePipeline({'work_year':{'missing':'constant'}});p.numeric={}
+    got=p._numeric(pd.Series([1.,1.,np.nan]),'work_year',True)
+    assert got.tolist()==[1.,1.,10.]
+
+
+def test_numeric_psi_reference_equivalence():
+    from src.prepare import fold_psi
+    a=pd.DataFrame({'v':[0.,1.,2.,3.,4.,5.,np.nan]});b=pd.DataFrame({'v':[-5.,2.,3.,8.,np.nan,np.nan]})
+    m={'v':dict(type='numeric',scope='common')}
+    edges=np.unique(a.v.dropna().quantile(np.linspace(0,1,11)).to_numpy());edges=np.r_[-np.inf,edges[1:-1],np.inf]
+    aa=pd.cut(a.v,edges,include_lowest=True).astype('string').fillna('__MISSING__');bb=pd.cut(b.v,edges,include_lowest=True).astype('string').fillna('__MISSING__')
+    keys=aa.value_counts().index.union(bb.value_counts().index);p=aa.value_counts(normalize=True).reindex(keys,fill_value=0).to_numpy();q=bb.value_counts(normalize=True).reindex(keys,fill_value=0).to_numpy();p=np.maximum(p,1e-6);q=np.maximum(q,1e-6);p/=p.sum();q/=q.sum()
+    assert np.isclose(fold_psi(a,b,m).psi.iloc[0],np.sum((q-p)*np.log(q/p)))

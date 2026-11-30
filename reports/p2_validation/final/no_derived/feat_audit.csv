@@ -1,0 +1,2 @@
+feature,definition,missing_rate,univariate_auc_raw_direction,used_in_model
+user_prior_count,strictly earlier records in same domain and training reference,0.0,,False

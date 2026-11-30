@@ -1,0 +1,54 @@
+{
+  "name": "revised_target_time",
+  "kwargs": {},
+  "shapes": {
+    "train": [
+      7953,
+      85
+    ],
+    "val": [
+      2047,
+      85
+    ],
+    "test": [
+      5000,
+      85
+    ]
+  },
+  "reduction": {
+    "method": "pca",
+    "input_features": 85,
+    "output_features": 30,
+    "explained_variance_ratio": 0.9010052680969238
+  },
+  "dedup": [
+    {
+      "domain": "target",
+      "input_rows": 7953,
+      "removed": 0,
+      "conflicts": 0,
+      "truncated_buckets": 155,
+      "candidate_checks": 70037
+    }
+  ],
+  "finite": true,
+  "same_columns": true,
+  "test_id_order": true,
+  "labels_excluded": true,
+  "prior_nonzero": 0,
+  "seconds": 2.9482650029999604,
+  "smoke_lr": {
+    "group": "revised_target_time",
+    "model": "LR",
+    "fold": "time",
+    "reduced": false,
+    "auc": 0.8493097755453299,
+    "ks": 0.6238276722048544,
+    "recall_at_fraction": 0.2921686746987952,
+    "recall_fraction": 0.1,
+    "n_train": 7953,
+    "n_val": 2047,
+    "n_features": 85,
+    "elapsed_seconds": 0.07368110099997693
+  }
+}

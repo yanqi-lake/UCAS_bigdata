@@ -62,6 +62,30 @@ def audit_features(train,pipe):
         rows.append({'feature':c,'definition':definition,'missing_rate':float(1-ok.mean()),'univariate_auc_raw_direction':auc,'used_in_model':c in pipe.output_columns})
     return pd.DataFrame(rows,columns=['feature','definition','missing_rate','univariate_auc_raw_direction','used_in_model'])
 
+def _bin_codes(values, edges, n_bins):
+    """按 pandas.cut(include_lowest=True) 的语义把数值映射成箱号；缺失值单独成箱（编号 n_bins）。"""
+    arr = num(values).to_numpy()
+    missing = ~np.isfinite(arr)
+    codes = np.searchsorted(edges, np.where(missing, 0.0, arr), side='left') - 1
+    np.clip(codes, 0, n_bins - 1, out=codes)
+    codes[missing] = n_bins
+    return codes
+
+def _psi_numeric(target_series, source_series, bins=10):
+    """数值 PSI：与旧实现（pd.cut + value_counts + 字符串对齐）数值等价，但避免构造 750k 行区间字符串。"""
+    a, b = num(target_series), num(source_series)
+    quantiles = np.linspace(0, 1, bins + 1)
+    edges = np.unique(a.dropna().quantile(quantiles).to_numpy())
+    edges = np.r_[-np.inf, edges[1:-1], np.inf] if len(edges) > 1 else np.array([-np.inf, np.inf])
+    n_bins = len(edges) - 1
+    ca = np.bincount(_bin_codes(a, edges, n_bins), minlength=n_bins + 1).astype(float)
+    cb = np.bincount(_bin_codes(b, edges, n_bins), minlength=n_bins + 1).astype(float)
+    keep = (ca + cb) > 0  # 与旧实现一致：只保留至少一侧出现的箱，避免全零箱引入 1e-6 的伪项
+    ca, cb = ca[keep], cb[keep]
+    p = np.maximum(ca / ca.sum(), 1e-6); q = np.maximum(cb / cb.sum(), 1e-6)
+    p /= p.sum(); q /= q.sum()
+    return float(np.sum((q - p) * np.log(q / p)))
+
 def fold_psi(target,source,mapping):
     """Diagnostic only. Bins/categories defined by outer target training rows, not validation/test."""
     rows=[]
@@ -70,10 +94,8 @@ def fold_psi(target,source,mapping):
         a,b=target[c],source[c]
         if m['type']=='datetime': a,b=a.dt.year,b.dt.year
         if m['type'] in ('numeric','datetime'):
-            a,b=num(a),num(b); edges=np.unique(a.dropna().quantile(np.linspace(0,1,11)).to_numpy())
-            edges=np.r_[-np.inf,edges[1:-1],np.inf] if len(edges)>1 else np.array([-np.inf,np.inf]);
-            def bin_(s): return pd.cut(s,edges,include_lowest=True).astype('string').fillna('__MISSING__')
-            a,b=bin_(a),bin_(b)
+            rows.append({'feature':c,'psi':_psi_numeric(a,b)})
+            continue
         else:
             a,b=a.astype('string').fillna('__MISSING__'),b.astype('string').fillna('__MISSING__'); levels=set(a.value_counts().head(100).index); a=a.where(a.isin(levels),'__OTHER__'); b=b.where(b.isin(levels),'__OTHER__')
         keys=a.value_counts().index.union(b.value_counts().index); p=a.value_counts(normalize=True).reindex(keys,fill_value=0).to_numpy();q=b.value_counts(normalize=True).reindex(keys,fill_value=0).to_numpy();p=np.maximum(p,1e-6);q=np.maximum(q,1e-6);p/=p.sum();q/=q.sum()
@@ -89,7 +111,7 @@ def prepare_fold(target,source,test,split,mapping=None,scope='target',use_source
     if split.get('cutoff'):
         eligible=source.loc[source.issue_date < pd.Timestamp(split['cutoff'])]
     if eligible.empty: raise ValueError('No eligible source rows')
-    src=eligible.reset_index(drop=True) if source_limit is None else eligible.sample(n=min(source_limit,len(eligible)),random_state=seed).sort_index().reset_index(drop=True)
+    src=eligible if source_limit is None else eligible.sample(n=min(source_limit,len(eligible)),random_state=seed).sort_index().reset_index(drop=True)
     psi=fold_psi(tr,src,mapping); logs=[]; counts=[]
     def clean(d,dom):
         cols=[c for c,m in mapping.items() if c in d and m['type'] not in ('id','datetime') and (not exclude_early or not c.startswith('early_return')) and (scope!='common' or (m['scope']=='common' and m.get('transferable')))]

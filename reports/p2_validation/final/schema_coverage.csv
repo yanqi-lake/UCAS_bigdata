@@ -1,0 +1,4 @@
+table,raw_fields,mapped_fields_including_label,unmapped_fields,coverage,added_domain_flag
+train_public,39,39,0,1.0,1
+train_internet,42,42,0,1.0,1
+test_public,38,38,0,1.0,1

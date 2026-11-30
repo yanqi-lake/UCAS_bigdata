@@ -1,0 +1,7 @@
+Aligned shapes: (10000, 40) (750000, 43) (5000, 39)
+/mnt/data/p2_final_work/data/processed/p2_target_all/fold_0 {'train': (8000, 86), 'val': (2000, 86), 'test': (5000, 86)} {'method': 'pca', 'input_features': 86, 'output_features': 31, 'explained_variance_ratio': 0.9001817107200623}
+/mnt/data/p2_final_work/data/processed/p2_target_all/fold_1 {'train': (8000, 85), 'val': (2000, 85), 'test': (5000, 85)} {'method': 'pca', 'input_features': 85, 'output_features': 31, 'explained_variance_ratio': 0.9105403423309326}
+/mnt/data/p2_final_work/data/processed/p2_target_all/fold_2 {'train': (8000, 86), 'val': (2000, 86), 'test': (5000, 86)} {'method': 'pca', 'input_features': 86, 'output_features': 31, 'explained_variance_ratio': 0.9015600085258484}
+/mnt/data/p2_final_work/data/processed/p2_target_all/fold_3 {'train': (8000, 86), 'val': (2000, 86), 'test': (5000, 86)} {'method': 'pca', 'input_features': 86, 'output_features': 32, 'explained_variance_ratio': 0.9106774926185608}
+/mnt/data/p2_final_work/data/processed/p2_target_all/fold_4 {'train': (8000, 86), 'val': (2000, 86), 'test': (5000, 86)} {'method': 'pca', 'input_features': 86, 'output_features': 32, 'explained_variance_ratio': 0.9113633036613464}
+/mnt/data/p2_final_work/data/processed/p2_target_all/fold_time {'train': (7953, 85), 'val': (2047, 85), 'test': (5000, 85)} {'method': 'pca', 'input_features': 85, 'output_features': 30, 'explained_variance_ratio': 0.9010053277015686}

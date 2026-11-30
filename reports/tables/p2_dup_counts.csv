@@ -1,0 +1,17 @@
+case,domain,input_rows,removed,conflicts,truncated_buckets,candidate_checks
+target_0,target,8000,0,0,160,70246
+target_1,target,8000,0,0,163,71189
+target_2,target,8000,0,0,161,70573
+target_3,target,8000,0,0,153,69796
+target_4,target,8000,0,0,162,71861
+target_time,target,7953,0,0,155,70037
+common_e1,target,8000,0,0,208,92042
+no_derived,target,8000,0,0,160,70246
+no_dedup,target,8000,0,0,0,0
+no_reduction,target,8000,0,0,160,70246
+svd,target,8000,0,0,160,70246
+no_early,target,8000,0,0,226,98211
+source_sample,target,8000,0,0,208,92042
+source_sample,source,10000,0,0,366,175636
+source_full,target,8000,0,0,208,92042
+source_full,source,750000,1,0,57197,46962261

@@ -1,0 +1,10 @@
+{
+  "fold_disjoint": true,
+  "validation_coverage": 10000,
+  "validation_unique": 10000,
+  "time_disjoint": true,
+  "train_time": 7953,
+  "val_time": 2047,
+  "fingerprint": "720fc0a513c1f71e9a4d166990f190993a5998756bc2083328706da8153d4e47",
+  "same_as_previous": true
+}

@@ -1,0 +1,5 @@
+group,model,display,n_folds,auc_mean,auc_std,ks_mean,recall_at_10pct_mean,brier_mean,auc_time_split,n_features_mean,fit_seconds_mean
+E1,rf,RandomForest,5,0.8832,0.0093,0.6563,0.3464,0.0978,0.8688,86,1.39
+E1,lr,LogisticRegression,5,0.8742,0.0096,0.6523,0.344,0.0987,0.8493,86,0.11
+E1,lgbm,LightGBM,5,0.8727,0.0104,0.6406,0.3339,0.106,0.8596,86,3.65
+E1,dt,DecisionTree,5,0.8683,0.0102,0.6386,0.3179,0.1025,0.861,86,0.13
