@@ -3,7 +3,7 @@
 
 PY := .venv/bin/python
 
-.PHONY: setup verify eda e1 e2 test clean help
+.PHONY: setup verify eda e1 e2 e3 test clean help
 
 help:
 	@echo "make setup   创建 .venv 并安装 requirements.txt"
@@ -30,6 +30,9 @@ e1:
 
 e2:
 	PYTHONPATH=. $(PY) scripts/16_run_transfer.py
+
+e3:
+	PYTHONPATH=. $(PY) scripts/17_run_e3.py
 
 test:
 	$(PY) -m pytest

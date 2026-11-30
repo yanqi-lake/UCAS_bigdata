@@ -57,6 +57,17 @@ def build_model(name: str, seed: int = config.SEED, **overrides):
     raise ValueError(f"未知模型: {name}（可选 {MODEL_NAMES}）")
 
 
+def fit_with_weights(model, X, y, sample_weight=None):
+    """统一处理样本权重：Pipeline 需要 ``clf__sample_weight``，其余模型直接 ``sample_weight``。"""
+    if sample_weight is None:
+        model.fit(X, y)
+    elif isinstance(model, Pipeline):
+        model.fit(X, y, clf__sample_weight=sample_weight)
+    else:
+        model.fit(X, y, sample_weight=sample_weight)
+    return model
+
+
 def feature_importance(model, columns) -> pd.Series:
     """取特征重要性：树模型用 feature_importances_，LR 用 |coef|；统一按降序返回。"""
     estimator = model[-1] if isinstance(model, Pipeline) else model

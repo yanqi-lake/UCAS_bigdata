@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 from src.feature_map import field_map
@@ -63,3 +64,72 @@ def merge_all(
     result["n_source_train"] = n_source
     result["n_target_train"] = int(len(meta_train) - n_source)
     return result
+def fit_domain_classifier(
+    X: pd.DataFrame,
+    is_source,
+    *,
+    seed: int = 2026,
+    n_estimators: int = 200,
+    learning_rate: float = 0.1,
+    num_leaves: int = 15,
+):
+    """在**训练折**上拟合「目标域 vs 源域」判别器；只用于给源域样本算相似度，不参与验证。"""
+    from lightgbm import LGBMClassifier
+
+    labels = 1 - pd.Series(is_source).astype("int8").to_numpy()  # 1 = 目标域
+    if len(np.unique(labels)) != 2:
+        raise ValueError("训练折必须同时包含目标域与源域样本")
+    clf = LGBMClassifier(
+        n_estimators=n_estimators,
+        learning_rate=learning_rate,
+        num_leaves=num_leaves,
+        min_child_samples=50,
+        subsample=0.8,
+        subsample_freq=1,
+        colsample_bytree=0.8,
+        n_jobs=-1,
+        random_state=seed,
+        verbose=-1,
+    )
+    clf.fit(X, labels)
+    return clf
+
+
+def similarity_features(X: pd.DataFrame) -> list[str]:
+    """相似度判别只用「原始数值/序数」列，不含目标编码、频次、秩、独热与缺失指示。
+
+    实测：全部 68 列做域判别 AUC≈1.000（编码本身带域指纹，权重会完全饱和），
+    只用原始数值列时 AUC≈0.90，权重才有区分度。
+    """
+    return [c for c in X.columns if "__" not in c and c != "is_source"]
+
+
+def domain_auc(is_source, p_target) -> float:
+    from sklearn.metrics import roc_auc_score
+
+    labels = 1 - pd.Series(is_source).astype("int8").to_numpy()
+    return float(roc_auc_score(labels, np.asarray(p_target, dtype=float)))
+
+
+def similarity_weights(p_target, is_source, clip: float = 5.0) -> np.ndarray:
+    """E3：按「像目标域」的程度给源域样本加权。
+
+    w_src = min(p/(1-p), clip)，再缩放到源域均值 1（保持源域总权重与 E2 相同，只改变分布）；
+    目标域样本权重恒为 1。
+    """
+    if clip <= 0:
+        raise ValueError("clip 必须为正数")
+    p = np.clip(np.asarray(p_target, dtype=float), 1e-6, 1 - 1e-6)
+    src = np.asarray(is_source).astype(bool)
+    w = np.ones(len(p), dtype=float)
+    ratio = np.minimum(p[src] / (1 - p[src]), clip)
+    if len(ratio) and ratio.mean() > 0:
+        w[src] = ratio / ratio.mean()
+    return w
+
+
+def effective_sample_size(weights) -> float:
+    """权重有效样本量 (Σw)² / Σw²。"""
+    w = np.asarray(weights, dtype=float)
+    denom = float(np.sum(w * w))
+    return float(w.sum() ** 2 / denom) if denom > 0 else 0.0

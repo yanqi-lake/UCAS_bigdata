@@ -1,0 +1,7 @@
+group,model,display,clip,n_folds,auc_mean,auc_std,ks_mean,recall_at_10pct_mean,auc_time_split,n_source_mean,ess_source_mean,domain_auc_mean,fit_seconds_mean,auc_delta_vs_e2
+E3,lgbm,LightGBM,1.0,5,0.8758,0.0089,0.6484,0.344,0.8497,200000,31354,0.9838,7.18,-0.0004
+E3,lgbm,LightGBM,3.0,5,0.8752,0.0089,0.6495,0.3464,0.8519,200000,9468,0.9838,7.51,-0.001
+E3,lgbm,LightGBM,5.0,5,0.8751,0.0089,0.6498,0.3482,0.8539,200000,5128,0.9838,6.78,-0.0011
+E3,lr,LogisticRegression,1.0,5,0.8639,0.0126,0.6358,0.3405,0.8391,200000,31354,0.9838,1.86,-0.0005
+E3,lr,LogisticRegression,3.0,5,0.8622,0.0127,0.6341,0.3375,0.84,200000,9468,0.9838,2.02,-0.0022
+E3,lr,LogisticRegression,5.0,5,0.8604,0.0135,0.6331,0.3333,0.8397,200000,5128,0.9838,2.07,-0.004

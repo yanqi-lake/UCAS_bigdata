@@ -6,7 +6,13 @@ import pandas as pd
 import pytest
 
 from src.feature_map import LABEL
-from src.transfer import common_fields, merge_all
+from src.transfer import (
+    common_fields,
+    effective_sample_size,
+    fit_domain_classifier,
+    merge_all,
+    similarity_weights,
+)
 
 
 def _mapping():
@@ -90,3 +96,42 @@ def test_invalid_source_limit():
     target, source, test = _data()
     with pytest.raises(ValueError):
         merge_all(target, source, test, _split(), mapping=_mapping(), source_limit=0)
+
+def test_similarity_weights_target_kept_and_source_normalized():
+    p = np.array([0.05, 0.10, 0.80, 0.90])
+    is_source = np.array([1, 1, 0, 0])
+    w = similarity_weights(p, is_source, clip=5.0)
+    assert w[is_source == 0].tolist() == [1.0, 1.0]
+    assert np.isclose(w[is_source == 1].mean(), 1.0)
+
+
+def test_similarity_weights_monotone_in_p():
+    p = np.array([0.01, 0.02, 0.03, 0.9])
+    is_source = np.array([1, 1, 1, 0])
+    w = similarity_weights(p, is_source, clip=5.0)
+    assert w[0] < w[1] < w[2]
+
+
+def test_clip_reduces_effective_sample_size():
+    p = np.concatenate([np.full(50, 0.01), np.full(50, 0.9)])  # 比值 0.01 与 9，clip=1/5 都能生效
+    is_source = np.ones(100).astype(int)
+    ess_tight = effective_sample_size(similarity_weights(p, is_source, clip=1.0)[is_source == 1])
+    ess_loose = effective_sample_size(similarity_weights(p, is_source, clip=5.0)[is_source == 1])
+    assert ess_loose < ess_tight
+
+
+def test_invalid_clip():
+    with pytest.raises(ValueError):
+        similarity_weights(np.array([0.5, 0.5]), np.array([1, 0]), clip=0)
+
+
+def test_domain_classifier_separates_domains():
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame({
+        "a": np.r_[rng.normal(0, 1, 200), rng.normal(4, 1, 200)],
+        "b": rng.normal(0, 1, 400),
+    })
+    is_source = np.r_[np.ones(200), np.zeros(200)].astype(int)
+    clf = fit_domain_classifier(X, is_source)
+    p = clf.predict_proba(X)[:, 1]
+    assert p[:200].mean() < 0.1 < 0.9 < p[200:].mean()
